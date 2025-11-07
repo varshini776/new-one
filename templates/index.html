@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Upload Branching Logic</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Upload Branching Logic</h1>
+
+    <form id="uploadForm">
+      <input id="fileInput" type="file" accept=".json,.txt,.docx" />
+      <button id="uploadBtn" type="submit">Upload Branching Logic</button>
+    </form>
+
+    <div id="status"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('uploadForm');
+    const fileInput = document.getElementById('fileInput');
+    const status = document.getElementById('status');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = "";
+
+      const file = fileInput.files[0];
+      if (!file) {
+        status.textContent = "Please choose a file first.";
+        return;
+      }
+
+      const fd = new FormData();
+      fd.append('file', file);
+
+      try {
+        const resp = await fetch('/upload-branching-logic', {
+          method: 'POST',
+          body: fd
+        });
+
+        const data = await resp.json();
+        if (resp.ok) {
+          status.innerHTML = `<span class="success">Uploaded successfully. id: ${data.id}</span>`;
+          if (data.warning) {
+            status.innerHTML += `<div class="warning">Warning: ${data.warning}<pre>${JSON.stringify(data.validationErrors, null, 2)}</pre></div>`;
+          }
+        } else {
+          status.innerHTML = `<span class="error">Error: ${data.error || 'Unknown error'}</span>`;
+        }
+      } catch (err) {
+        status.innerHTML = `<span class="error">Network error: ${err.message}</span>`;
+      }
+    });
+  </script>
+</body>
+</html>
