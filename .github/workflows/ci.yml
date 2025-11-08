@@ -5,8 +5,7 @@ on:
       - '*'      # Run CI on all branches
   pull_request:
     branches:
-      - main
-      - develop
+      - '*'
 env:
   PYTHON_VERSION: "3.11"
   MONGO_URI: ${{ secrets.MONGO_URI }}
