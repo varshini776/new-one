@@ -7,7 +7,6 @@ on:
       - 'hotfix/**'
   pull_request:
     branches:
-      - main
       - develop
 env:
   PYTHON_VERSION: "3.11"
