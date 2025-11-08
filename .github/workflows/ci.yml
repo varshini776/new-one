@@ -2,7 +2,9 @@ name: CI Pipeline - Flask IDPPG App
 on:
   push:
     branches:
-      - '*'      # Run CI on all branches
+      - 'feature/**'
+      - 'bugfix/**'
+      - 'hotfix/**'
   pull_request:
     branches:
       - main
